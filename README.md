@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# First Project Test2
 
-## Getting Started
-
-First, run the development server:
-
+## Install NextJS
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm create next-app@latest test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Install Dependencies
+```bash
+pnpm i
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Install TauriApp
+```bash
+pnpm add -D @tauri-apps/cli@latest
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Initial
+```bash
+pnpm tauri init
+```
 
-## Learn More
+## Test run Desktop Application Dev
+```bash
+pnpm tauri dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Build Desktop Application
+root(project)/package.json(เพิ่มใน scripts)
+```
+"scripts": {
+    "dev": "next dev",
+    "start": "next start",
+    "lint": "eslint",
+    "build": "next build",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "win": "pnpm build && pnpm tauri build --target x86_64-pc-windows-msvc",
+    "win:installer": "pnpm build && pnpm tauri build --target x86_64-pc-windows-msvc --bundles msi"
+}
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+root(project)/next.config.ts
+```
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  output: 'export'
+}
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+module.exports = nextConfig
+```
 
-## Deploy on Vercel
+root(project)/src-tauri/tauri.conf.json
+```
+"identifier": "com.yourname.{ชื่อ Project}",
+```
+หมายเหตุ: {} เมื่อใช้งานจริงไม่ต้องใส่
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Test Build And Install Program
+```bash
+pnpm win:installer
+```

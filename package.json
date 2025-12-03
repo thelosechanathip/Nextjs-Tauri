@@ -4,9 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build": "next build",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "win": "pnpm build && pnpm tauri build --target x86_64-pc-windows-msvc",
+    "win:installer": "pnpm build && pnpm tauri build --target x86_64-pc-windows-msvc --bundles msi"
   },
   "dependencies": {
     "next": "16.0.6",
@@ -15,6 +20,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@tauri-apps/cli": "^2.9.5",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
